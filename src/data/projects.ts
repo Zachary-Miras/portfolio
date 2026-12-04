@@ -21,8 +21,8 @@ export const projects: Project[] = [
 			en: "Fullstack Reservation Platform",
 		},
 		description: {
-			fr: "Application web de réservation permettant de sélectionner un soin, choisir un créneau via Calendly et effectuer un paiement sécurisé avec Stripe. Backoffice administrateur inclus.",
-			en: "Web booking app to select a treatment, choose a slot via Calendly, and make secure payments with Stripe. Includes an admin backoffice.",
+			fr: "Application web de réservation permettant de sélectionner un soin, choisir un créneau via **Calendly** et effectuer un **paiement sécurisé avec Stripe**. **Backoffice administrateur** inclus.",
+			en: "Web booking app to select a treatment, choose a slot via **Calendly**, and make **secure payments with Stripe**. Includes an **admin backoffice**.",
 		},
 		highlights: {
 			fr: [
@@ -71,8 +71,8 @@ export const projects: Project[] = [
 			en: "Real-Time Collaborative Kanban",
 		},
 		description: {
-			fr: "Application Kanban fullstack avec collaboration en temps réel. Drag & drop des tâches entre colonnes, labels, priorités, dates d'échéance et synchronisation instantanée via WebSockets.",
-			en: "Fullstack Kanban app with real-time collaboration. Drag & drop tasks across columns, labels, priorities, due dates and instant sync via WebSockets.",
+			fr: "Application Kanban fullstack avec **collaboration en temps réel**. Drag & drop des tâches entre colonnes, labels, priorités, dates d'échéance et synchronisation instantanée via **WebSockets**.",
+			en: "Fullstack Kanban app with **real-time collaboration**. Drag & drop tasks across columns, labels, priorities, due dates and instant sync via **WebSockets**.",
 		},
 		highlights: {
 			fr: [
@@ -118,8 +118,8 @@ export const projects: Project[] = [
 			en: "Modern Real Estate Web App",
 		},
 		description: {
-			fr: "Plateforme immobilière interactive permettant de consulter des biens, afficher leur localisation sur Google Maps et contacter un conseiller.",
-			en: "Interactive real estate platform to browse properties, view locations on Google Maps, and contact an advisor.",
+			fr: "Plateforme immobilière interactive permettant de consulter des biens, afficher leur localisation sur **Google Maps** et contacter un conseiller.",
+			en: "Interactive real estate platform to browse properties, view locations on **Google Maps**, and contact an advisor.",
 		},
 		highlights: {
 			fr: [
@@ -173,8 +173,8 @@ export const projects: Project[] = [
 			en: "Fullstack Library Reservation System",
 		},
 		description: {
-			fr: "Application web de gestion de bibliothèque permettant aux utilisateurs de consulter et réserver des livres. Dashboard administrateur et gestion automatisée des retards.",
-			en: "Library management web app for users to browse and reserve books. Admin dashboard and automated overdue management.",
+			fr: "Application web de gestion de bibliothèque permettant aux utilisateurs de consulter et **réserver des livres**. **Dashboard administrateur** et **gestion automatisée des retards**.",
+			en: "Library management web app for users to browse and **reserve books**. **Admin dashboard** and **automated overdue management**.",
 		},
 		highlights: {
 			fr: [

@@ -1,5 +1,6 @@
 "use client";
 
+import Rich from "@/components/Rich";
 import { useTranslation } from "@/context/LanguageContext";
 
 export default function About() {
@@ -63,7 +64,9 @@ export default function About() {
 														<span aria-hidden='true' style={{ flex: "none", color: "var(--accent)", fontWeight: 700 }}>
 															–
 														</span>
-														<span>{b}</span>
+														<span>
+														<Rich text={b} />
+														</span>
 													</li>
 												))}
 											</ul>

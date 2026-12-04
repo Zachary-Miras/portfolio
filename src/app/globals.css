@@ -52,6 +52,16 @@ a {
 	color: inherit;
 }
 
+/* Mots mis en valeur dans les textes */
+.pf-strong {
+	font-weight: 600;
+	color: var(--ink);
+}
+.pf-accent {
+	font-weight: 600;
+	color: var(--accent);
+}
+
 ::selection {
 	background: color-mix(in srgb, var(--accent) 35%, transparent);
 }

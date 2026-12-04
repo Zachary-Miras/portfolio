@@ -1,5 +1,6 @@
 "use client";
 
+import Rich from "@/components/Rich";
 import { useTranslation } from "@/context/LanguageContext";
 
 export default function Hero() {
@@ -47,7 +48,7 @@ export default function Hero() {
 					{t.hero.titleEnd[lang]}
 				</h1>
 				<p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, color: "var(--muted)", maxWidth: "56ch", textWrap: "pretty" }}>
-					{t.hero.lede[lang]}
+					<Rich text={t.hero.lede[lang]} />
 				</p>
 				<div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
 					<a

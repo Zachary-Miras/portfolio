@@ -1,5 +1,6 @@
 "use client";
 
+import Rich from "@/components/Rich";
 import { useTranslation } from "@/context/LanguageContext";
 import { projects } from "@/data/projects";
 import Image from "next/image";
@@ -231,7 +232,7 @@ export default function Projects() {
 						)}
 					</div>
 					<p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted)", textWrap: "pretty" }}>
-						{P.description[lang]}
+						<Rich text={P.description[lang]} />
 					</p>
 					<div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
 						{P.highlights[lang].map((h) => (

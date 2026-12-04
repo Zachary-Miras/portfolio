@@ -25,8 +25,8 @@ const translations = {
 			en: ", from fullstack web to industrial .NET.",
 		},
 		lede: {
-			fr: "Je suis en Master 2 Ingénierie du Développement Logiciel à Aix-Marseille Université, en alternance à la Direction du numérique de l’université, où je développe son API Gateway. Chez Capgemini Engineering, j’ai préparé l’infrastructure d’un MES industriel et développé une application WPF/.NET 8. À côté, je construis des produits qui tournent vraiment : réservation avec paiement Stripe, kanban temps réel, site immobilier avec carte interactive.",
-			en: "I’m a second-year Master’s student in Software Development Engineering at Aix-Marseille University, on a work-study contract with the university’s Digital Services department, where I’m developing its API gateway. At Capgemini Engineering, I prepared the infrastructure of an industrial MES and built a WPF/.NET 8 application. On the side, I build products that actually run: Stripe-powered booking, a real-time kanban, a real estate site with an interactive map.",
+			fr: "Je suis en **Master 2 Ingénierie du Développement Logiciel** à **Aix-Marseille Université**, en **alternance** à la **Direction du numérique de l’université**, où je développe son **API Gateway**. Chez **Capgemini Engineering**, j’ai préparé l’infrastructure d’un **MES** industriel et **développé une application WPF/.NET 8**. À côté, je construis des produits qui [[tournent vraiment]] : réservation avec paiement Stripe, kanban temps réel, site immobilier avec carte interactive.",
+			en: "I’m a second-year **Master’s student in Software Development Engineering** at **Aix-Marseille University**, on a **work-study** contract with the **university’s Digital Services department**, where I’m developing its **API gateway**. At **Capgemini Engineering**, I prepared the infrastructure of an industrial **MES** and **built a WPF/.NET 8 application**. On the side, I build products that [[actually run]]: Stripe-powered booking, a real-time kanban, a real estate site with an interactive map.",
 		},
 		ctaProjects: { fr: "Voir mes projets", en: "View my projects" },
 		ctaContact: { fr: "M’écrire", en: "Write to me" },
@@ -73,14 +73,14 @@ const translations = {
 					},
 					bullets: {
 						fr: [
-							"Reprise et développement de l’API Gateway de l’université (Apache APISIX)",
-							"Remise en service sous Docker Swarm",
-							"À venir : migration vers Kubernetes et interface d’administration",
+							"Reprise et développement de l’**API Gateway** de l’université (**Apache APISIX**)",
+							"Remise en service sous **Docker Swarm**",
+							"À venir : migration vers **Kubernetes** et interface d’administration",
 						],
 						en: [
-							"Took over and am developing the university’s API gateway (Apache APISIX)",
-							"Brought it back up on Docker Swarm",
-							"Next: migration to Kubernetes and an admin interface",
+							"Took over and am developing the university’s **API gateway** (**Apache APISIX**)",
+							"Brought it back up on **Docker Swarm**",
+							"Next: migration to **Kubernetes** and an admin interface",
 						],
 					},
 				},
@@ -92,13 +92,13 @@ const translations = {
 					},
 					bullets: {
 						fr: [
-							"Infrastructure d’ABB Ability MOM (Windows Server, SQL Server, OPC UA)",
-							"Développement de DemoLauncher, application WPF/.NET 8 qui orchestre des démos multi-écrans",
+							"Infrastructure d’**ABB Ability MOM** (Windows Server, SQL Server, OPC UA)",
+							"Développement de **DemoLauncher**, application **WPF/.NET 8** qui orchestre des démos multi-écrans",
 							"VM, sessions RDP en mode kiosque, pilotage par API REST",
 						],
 						en: [
-							"Infrastructure for ABB Ability MOM (Windows Server, SQL Server, OPC UA)",
-							"Built DemoLauncher, a WPF/.NET 8 app orchestrating multi-screen demos",
+							"Infrastructure for **ABB Ability MOM** (Windows Server, SQL Server, OPC UA)",
+							"Built **DemoLauncher**, a **WPF/.NET 8** app orchestrating multi-screen demos",
 							"VMs, kiosk-mode RDP sessions, REST API control",
 						],
 					},
@@ -119,8 +119,8 @@ const translations = {
 						en: "APTITUDES Méditerranée SI&I — development",
 					},
 					bullets: {
-						fr: ["API C# et automatisation d’un ERP avec n8n", "Gestion des flux, SQL, tests Postman"],
-						en: ["C# API and ERP automation with n8n", "Data flows, SQL, Postman testing"],
+						fr: ["**API C#** et automatisation d’un **ERP** avec **n8n**", "Gestion des flux, SQL, tests Postman"],
+						en: ["**C# API** and **ERP** automation with **n8n**", "Data flows, SQL, Postman testing"],
 					},
 				},
 			],
