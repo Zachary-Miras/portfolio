@@ -1,44 +1,42 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
+const googleSans = Google_Sans_Flex({
 	subsets: ["latin"],
 	variable: "--font-sans",
 	display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-	subsets: ["latin"],
-	variable: "--font-heading",
-	display: "swap",
-});
-
 export const metadata: Metadata = {
-	title: "Zachary Miras — Fullstack Developer",
+	title: "Zachary Miras — Développeur fullstack · Marseille",
 	description:
-		"Portfolio de Zachary Miras — Développeur Fullstack spécialisé en React, Next.js, TypeScript et Node.js. Étudiant en Master Informatique à Aix-Marseille Université.",
+		"Zachary Miras, étudiant en Master Ingénierie du Développement Logiciel à Aix-Marseille Université, en alternance. Projets web fullstack (Next.js, TypeScript) et .NET.",
 	keywords: [
 		"Zachary Miras",
 		"développeur fullstack",
 		"fullstack developer",
-		"React",
 		"Next.js",
 		"TypeScript",
+		".NET",
+		"Marseille",
 		"portfolio",
 	],
 	authors: [{ name: "Zachary Miras" }],
 	openGraph: {
-		title: "Zachary Miras — Fullstack Developer",
+		title: "Zachary Miras — Développeur fullstack",
 		description:
-			"Portfolio de Zachary Miras — Développeur Fullstack spécialisé en React, Next.js, TypeScript.",
+			"Master Ingénierie du Développement Logiciel à Aix-Marseille Université, en alternance. Projets web fullstack et .NET.",
 		type: "website",
 		locale: "fr_FR",
 	},
 };
 
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+// Applique le thème enregistré avant l'affichage pour éviter un flash
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({
 	children,
@@ -46,10 +44,11 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang='fr' className='scroll-smooth' suppressHydrationWarning>
-			<body
-				className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
-				suppressHydrationWarning>
+		<html lang='fr' data-theme='dark' suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
+			<body className={googleSans.variable} suppressHydrationWarning>
 				{children}
 				<Analytics />
 				<SpeedInsights />
