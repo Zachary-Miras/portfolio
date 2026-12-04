@@ -1,29 +1,32 @@
 "use client";
 
 import { useTranslation } from "@/context/LanguageContext";
-import { motion } from "framer-motion";
-import {
-	CheckCircle,
-	Github,
-	Linkedin,
-	Mail,
-	Send,
-	XCircle,
-} from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+
+const EMAIL = "zmiras72@gmail.com";
 
 export default function Contact() {
 	const { lang, t } = useTranslation();
-	const [status, setStatus] = useState<
-		"idle" | "sending" | "success" | "error"
-	>("idle");
+	const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+	const [mailto, setMailto] = useState(`mailto:${EMAIL}`);
+	const okTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	useEffect(() => () => {
+		if (okTimer.current) clearTimeout(okTimer.current);
+	}, []);
 
 	const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		setStatus("sending");
-
+		if (okTimer.current) clearTimeout(okTimer.current);
 		const form = e.currentTarget;
 		const data = new FormData(form);
+		const name = String(data.get("name") ?? "");
+		const email = String(data.get("email") ?? "");
+		const message = String(data.get("message") ?? "");
+		setMailto(
+			`mailto:${EMAIL}?subject=${encodeURIComponent(`Portfolio — message de ${name}`)}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`,
+		);
+		setStatus("sending");
 
 		try {
 			const res = await fetch("https://formspree.io/f/mkovqyyr", {
@@ -31,193 +34,137 @@ export default function Contact() {
 				body: data,
 				headers: { Accept: "application/json" },
 			});
-
-			if (res.ok) {
-				setStatus("success");
-				form.reset();
-				setTimeout(() => setStatus("idle"), 5000);
-			} else {
-				setStatus("error");
-				setTimeout(() => setStatus("idle"), 5000);
-			}
+			if (!res.ok) throw new Error("send failed");
+			form.reset();
+			setStatus("success");
+			okTimer.current = setTimeout(() => setStatus("idle"), 6000);
 		} catch {
 			setStatus("error");
-			setTimeout(() => setStatus("idle"), 5000);
 		}
 	};
 
-	const socialLinks = [
-		{
-			icon: Github,
-			label: "GitHub",
-			href: "https://github.com/Zachary-Miras",
-		},
-		{
-			icon: Linkedin,
-			label: "LinkedIn",
-			href: "https://www.linkedin.com/in/zachary-miras-18518926a/",
-		},
-		{
-			icon: Mail,
-			label: "Email",
-			href: "mailto:zmiras72@gmail.com",
-		},
-	];
+	const label: React.CSSProperties = {
+		display: "flex",
+		flexDirection: "column",
+		gap: 8,
+		fontSize: 14,
+		color: "var(--inv-muted)",
+	};
+
+	const pill: React.CSSProperties = {
+		padding: "10px 18px",
+		borderRadius: 6,
+		border: "1.5px solid var(--inv-muted)",
+		color: "var(--inv-ink)",
+		textDecoration: "none",
+		fontSize: 15,
+		fontWeight: 600,
+	};
 
 	return (
-		<section id='contact' className='section-padding'>
-			<div className='max-w-4xl mx-auto'>
-				<motion.h2
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					className='font-heading text-3xl md:text-4xl font-bold mb-4 text-center'>
-					{t.contact.title[lang]} <span className='gradient-text'>.</span>
-				</motion.h2>
+		<section id='contact' className='pf-x pf-section' style={{ paddingBottom: "clamp(40px, 5vw, 64px)" }}>
+			<div
+				style={{
+					display: "flex",
+					flexWrap: "wrap",
+					gap: "clamp(32px, 5vw, 72px)",
+					padding: "clamp(28px, 5vw, 64px)",
+					borderRadius: 12,
+					background: "var(--inv-bg)",
+					color: "var(--inv-ink)",
+				}}>
+				<div style={{ flex: "1 1 360px", display: "flex", flexDirection: "column", gap: 20 }}>
+					<h2
+						style={{
+							margin: 0,
+							fontSize: "clamp(38px, 5vw, 68px)",
+							fontWeight: 700,
+							lineHeight: 1,
+							letterSpacing: "-0.03em",
+							textWrap: "balance",
+						}}>
+						{t.contact.title[lang]}
+					</h2>
+					<p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "var(--inv-muted)", maxWidth: "42ch" }}>
+						{t.contact.subtitle[lang]}
+					</p>
+					<a
+						href={`mailto:${EMAIL}`}
+						style={{
+							alignSelf: "flex-start",
+							fontSize: "clamp(20px, 2.2vw, 28px)",
+							fontWeight: 700,
+							textDecoration: "underline",
+							textDecorationColor: "var(--accent)",
+							textDecorationThickness: 3,
+							textUnderlineOffset: 7,
+						}}>
+						{EMAIL}
+					</a>
+					<div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
+						<a href='https://github.com/Zachary-Miras' target='_blank' rel='noopener noreferrer' style={pill}>
+							GitHub ↗
+						</a>
+						<a href='https://www.linkedin.com/in/zachary-miras-18518926a/' target='_blank' rel='noopener noreferrer' style={pill}>
+							LinkedIn ↗
+						</a>
+					</div>
+				</div>
 
-				<motion.p
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ delay: 0.1 }}
-					className='text-white/50 text-lg text-center max-w-xl mx-auto mb-12'>
-					{t.contact.subtitle[lang]}
-				</motion.p>
-
-				<div className='grid md:grid-cols-5 gap-8 md:gap-12'>
-					{/* Contact Form */}
-					<motion.form
-						initial={{ opacity: 0, y: 30 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ delay: 0.2 }}
-						onSubmit={handleSubmit}
-						className='md:col-span-3 space-y-5'>
-						<div>
-							<label
-								htmlFor='name'
-								className='block text-sm text-white/50 mb-2'>
-								{t.contact.name[lang]}
-							</label>
-							<input
-								type='text'
-								id='name'
-								name='name'
-								required
-								className='w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-xl text-white placeholder-white/20 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.06] transition-all'
-								placeholder={lang === "fr" ? "Votre nom" : "Your name"}
-							/>
-						</div>
-
-						<div>
-							<label
-								htmlFor='email'
-								className='block text-sm text-white/50 mb-2'>
-								{t.contact.email[lang]}
-							</label>
-							<input
-								type='email'
-								id='email'
-								name='email'
-								required
-								className='w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-xl text-white placeholder-white/20 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.06] transition-all'
-								placeholder={
-									lang === "fr" ? "votre@email.com" : "your@email.com"
-								}
-							/>
-						</div>
-
-						<div>
-							<label
-								htmlFor='message'
-								className='block text-sm text-white/50 mb-2'>
-								{t.contact.message[lang]}
-							</label>
-							<textarea
-								id='message'
-								name='message'
-								required
-								rows={5}
-								className='w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-xl text-white placeholder-white/20 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.06] transition-all resize-none'
-								placeholder={
-									lang === "fr" ? "Votre message..." : "Your message..."
-								}
-							/>
-						</div>
-
+				<form onSubmit={handleSubmit} style={{ flex: "1 1 380px", display: "flex", flexDirection: "column", gap: 14 }}>
+					<div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+						<label style={{ ...label, flex: "1 1 180px" }}>
+							{t.contact.name[lang]}
+							<input className='pf-field' required name='name' placeholder={t.contact.phName[lang]} />
+						</label>
+						<label style={{ ...label, flex: "1 1 180px" }}>
+							{t.contact.email[lang]}
+							<input className='pf-field' required type='email' name='email' placeholder={t.contact.phEmail[lang]} />
+						</label>
+					</div>
+					<label style={label}>
+						{t.contact.message[lang]}
+						<textarea
+							className='pf-field'
+							required
+							name='message'
+							rows={5}
+							placeholder={t.contact.phMessage[lang]}
+							style={{ lineHeight: 1.55, resize: "vertical" }}
+						/>
+					</label>
+					<div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginTop: 4 }}>
 						<button
 							type='submit'
 							disabled={status === "sending"}
-							className='w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-violet-600 hover:bg-violet-500 disabled:opacity-50 disabled:hover:bg-violet-600 text-white font-medium rounded-xl transition-all hover:shadow-lg hover:shadow-violet-500/25'>
-							{status === "sending" ? (
-								<>
-									<div className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin' />
-									{t.contact.sending[lang]}
-								</>
-							) : (
-								<>
-									<Send size={16} />
-									{t.contact.send[lang]}
-								</>
-							)}
+							style={{
+								padding: "14px 26px",
+								borderRadius: 6,
+								border: 0,
+								background: "var(--inv-ink)",
+								color: "var(--inv-bg)",
+								fontFamily: "inherit",
+								fontSize: 16,
+								fontWeight: 700,
+								cursor: "pointer",
+							}}>
+							{status === "sending" ? t.contact.sending[lang] : `${t.contact.send[lang]} →`}
 						</button>
-
-						{status === "success" && (
-							<motion.p
-								initial={{ opacity: 0, y: 10 }}
-								animate={{ opacity: 1, y: 0 }}
-								className='flex items-center gap-2 text-sm text-emerald-400'>
-								<CheckCircle size={16} />
-								{t.contact.success[lang]}
-							</motion.p>
-						)}
-
-						{status === "error" && (
-							<motion.p
-								initial={{ opacity: 0, y: 10 }}
-								animate={{ opacity: 1, y: 0 }}
-								className='flex items-center gap-2 text-sm text-red-400'>
-								<XCircle size={16} />
-								{t.contact.error[lang]}
-							</motion.p>
-						)}
-					</motion.form>
-
-					{/* Social Links */}
-					<motion.div
-						initial={{ opacity: 0, y: 30 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ delay: 0.3 }}
-						className='md:col-span-2 flex flex-col gap-4'>
-						{socialLinks.map((link) => (
-							<a
-								key={link.label}
-								href={link.href}
-								target={link.href.startsWith("mailto") ? undefined : "_blank"}
-								rel='noopener noreferrer'
-								className='glass group flex items-center gap-4 p-4 hover:bg-white/[0.06] transition-all'>
-								<div className='w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center group-hover:bg-violet-500/20 transition-colors'>
-									<link.icon size={18} className='text-violet-400' />
-								</div>
-								<div>
-									<p className='text-sm font-medium text-white/80 group-hover:text-white transition-colors'>
-										{link.label}
-									</p>
-									<p className='text-xs text-white/30'>
-										{link.href.startsWith("mailto")
-											? "zmiras72@gmail.com"
-											: link.href
-													.replace("https://", "")
-													.split("/")
-													.slice(0, 2)
-													.join("/")}
-									</p>
-								</div>
-							</a>
-						))}
-					</motion.div>
-				</div>
+						<div aria-live='polite'>
+							{status === "success" && <span style={{ fontSize: 15, fontWeight: 600 }}>{t.contact.success[lang]}</span>}
+							{status === "error" && (
+								<span style={{ fontSize: 15, lineHeight: 1.5 }}>
+									{t.contact.error[lang]}{" "}
+									<a
+										href={mailto}
+										style={{ fontWeight: 700, textDecorationColor: "var(--accent)", textUnderlineOffset: 4 }}>
+										{t.contact.errorLink[lang]}
+									</a>
+								</span>
+							)}
+						</div>
+					</div>
+				</form>
 			</div>
 		</section>
 	);
