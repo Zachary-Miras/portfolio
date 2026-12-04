@@ -15,8 +15,8 @@ const translations = {
 	hero: {
 		hello: { fr: "Salut, moi c’est Zachary.", en: "Hi, I’m Zachary." },
 		status: {
-			fr: "En alternance · disponible dès septembre 2027",
-			en: "Work-study · available from September 2027",
+			fr: "En alternance · disponible en CDI dès septembre 2027",
+			en: "Work-study · available for a full-time role from September 2027",
 		},
 		titleStart: { fr: "Je construis des applications ", en: "I build applications " },
 		titleAccent: { fr: "qui tiennent debout", en: "that hold up" },
