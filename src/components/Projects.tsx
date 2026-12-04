@@ -19,9 +19,10 @@ function canAutoplay() {
 export default function Projects() {
 	const { lang, t } = useTranslation();
 	const [sel, setSel] = useState(0);
-	const [hov, setHov] = useState<number | null>(null);
 	const [slide, setSlide] = useState(0);
 	const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+	// Passe à vrai dès que l'utilisateur choisit lui-même une capture
+	const manual = useRef(false);
 
 	const stop = useCallback(() => {
 		if (timer.current) clearInterval(timer.current);
@@ -31,7 +32,7 @@ export default function Projects() {
 	const start = useCallback(
 		(count: number) => {
 			stop();
-			if (count <= 1) return;
+			if (count <= 1 || manual.current) return;
 			timer.current = setInterval(() => setSlide((s) => (s + 1) % count), SLIDE_MS);
 		},
 		[stop],
@@ -39,42 +40,44 @@ export default function Projects() {
 
 	useEffect(() => stop, [stop]);
 
-	// Survol : sélection + défilement automatique des captures
-	const pick = (i: number) => {
-		if (!canAutoplay()) return select(i);
-		if (hov === i) return;
-		setSel(i);
-		setHov(i);
-		setSlide(0);
-		start(projects[i].screenshots.length);
-	};
-
 	// Clic, toucher ou clavier : sélection sans défilement automatique
 	const select = (i: number) => {
 		if (sel === i) return;
 		stop();
+		manual.current = false;
 		setSel(i);
-		setHov(null);
 		setSlide(0);
 	};
 
-	const leave = () => {
+	// Survol : sélection + défilement automatique, repris là où il s'était arrêté
+	const pick = (i: number) => {
+		if (!canAutoplay()) return select(i);
+		if (sel !== i) {
+			manual.current = false;
+			setSel(i);
+			setSlide(0);
+		}
+		start(projects[i].screenshots.length);
+	};
+
+	// En quittant la zone, on met en pause sans revenir à la première capture
+	const leave = () => stop();
+
+	const goTo = (j: number) => {
 		stop();
-		setHov(null);
-		setSlide(0);
+		manual.current = true;
+		setSlide(j);
 	};
 
 	const next = () => {
 		const count = projects[sel].screenshots.length;
 		if (count <= 1) return;
-		setHov(sel);
-		setSlide((s) => (s + 1) % count);
-		if (timer.current) start(count);
+		goTo((slide + 1) % count);
 	};
 
 	const P = projects[sel];
 	const n = P.screenshots.length;
-	const cur = hov === sel ? slide : 0;
+	const cur = slide;
 
 	return (
 		<section id='projets' className='pf-x pf-section' style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -194,18 +197,26 @@ export default function Projects() {
 						))}
 					</button>
 					<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-						<div style={{ display: "flex", gap: 5, alignItems: "center" }}>
+						<div style={{ display: "flex", alignItems: "center", margin: "-8px -2.5px" }}>
 							{P.screenshots.map((src, j) => (
-								<span
+								<button
 									key={src}
-									style={{
-										height: 8,
-										width: j === cur ? 22 : 8,
-										borderRadius: 999,
-										background: j === cur ? "var(--accent)" : "var(--surface-2)",
-										transition: "all 300ms",
-									}}
-								/>
+									type='button'
+									onClick={() => goTo(j)}
+									aria-label={`${t.projects.screenshot[lang]} ${j + 1} / ${n}`}
+									aria-current={j === cur}
+									style={{ padding: "8px 2.5px", margin: 0, border: 0, background: "none", cursor: "pointer" }}>
+									<span
+										style={{
+											display: "block",
+											height: 8,
+											width: j === cur ? 22 : 8,
+											borderRadius: 999,
+											background: j === cur ? "var(--accent)" : "var(--surface-2)",
+											transition: "all 300ms",
+										}}
+									/>
+								</button>
 							))}
 						</div>
 						<span style={{ fontSize: 13, color: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>

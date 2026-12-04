@@ -138,6 +138,7 @@ const translations = {
 		code: { fr: "Code", en: "Code" },
 		notDeployed: { fr: "Non déployé", en: "Not deployed" },
 		next: { fr: "capture suivante", en: "next screenshot" },
+		screenshot: { fr: "Capture", en: "Screenshot" },
 	},
 	contact: {
 		title: { fr: "Un projet, une question ?", en: "A project, a question?" },
