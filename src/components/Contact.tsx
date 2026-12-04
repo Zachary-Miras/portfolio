@@ -105,7 +105,7 @@ export default function Contact() {
 						<a href='https://github.com/Zachary-Miras' target='_blank' rel='noopener noreferrer' style={pill}>
 							GitHub ↗
 						</a>
-						<a href='https://www.linkedin.com/in/zachary-miras-18518926a/' target='_blank' rel='noopener noreferrer' style={pill}>
+						<a href='https://www.linkedin.com/in/zachary-miras/' target='_blank' rel='noopener noreferrer' style={pill}>
 							LinkedIn ↗
 						</a>
 					</div>
