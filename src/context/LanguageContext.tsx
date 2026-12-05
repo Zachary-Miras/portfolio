@@ -127,8 +127,8 @@ const translations = {
 		},
 	],
 	stack: [
-		{ label: { fr: "Frontend", en: "Frontend" }, items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
-		{ label: { fr: "Backend", en: "Backend" }, items: ["Node.js", "C# / .NET", "Python", "Prisma", "REST API"] },
+		{ label: { fr: "Frontend", en: "Frontend" }, items: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS"] },
+		{ label: { fr: "Backend", en: "Backend" }, items: ["Node.js", "C# / .NET", "Spring", "Python", "Prisma", "REST API"] },
 		{ label: { fr: "Données", en: "Databases" }, items: ["PostgreSQL", "MongoDB", "SQL Server"] },
 		{ label: { fr: "Infra", en: "Infra" }, items: ["Docker", "Linux", "Windows Server", "Git"] },
 	],
