@@ -17,9 +17,7 @@ export default function Footer() {
 				fontSize: 14,
 				color: "var(--faint)",
 			}}>
-			<span>
-				© {new Date().getFullYear()} Zachary Miras. {t.footer.rights[lang]}
-			</span>
+			<span>© Zachary Miras. {t.footer.rights[lang]}</span>
 			<a href='#top' className='pf-link' style={{ textDecoration: "none" }}>
 				↑ {t.footer.top[lang]}
 			</a>
