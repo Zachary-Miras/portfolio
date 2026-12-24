@@ -144,45 +144,126 @@ button:disabled {
 	}
 }
 
+/* Deux colonnes : les projets à gauche, le détail en dessous, l'aperçu à droite sur toute la hauteur */
 .pf-projects {
 	display: grid;
 	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-	grid-template-areas: "list preview" "detail preview";
+	grid-template-rows: repeat(var(--rows), auto) 1fr;
 	column-gap: 32px;
-	row-gap: 24px;
+	row-gap: 10px;
 	align-items: start;
 }
-.pf-list {
-	grid-area: list;
-}
-.pf-detail {
-	grid-area: detail;
-}
-.pf-preview {
-	grid-area: preview;
-	position: sticky;
-	top: 96px;
-}
-@media (max-width: 900px) {
-	.pf-projects {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: "list" "preview" "detail";
-	}
-	.pf-preview {
-		position: static;
-	}
-}
-
 .pf-row {
+	grid-column: 1;
 	display: grid;
 	grid-template-columns: 40px minmax(0, 1fr) auto;
 	gap: 16px;
 	align-items: center;
 	padding: 20px;
 	border-radius: 8px;
+	background: var(--surface);
+	color: var(--ink);
 	cursor: pointer;
 	transition: background 250ms, color 250ms;
 }
+@media (hover: hover) {
+	.pf-row:hover {
+		background: var(--surface-2);
+	}
+}
+.pf-row.pf-row-on {
+	background: var(--inv-bg);
+	color: var(--inv-ink);
+}
+.pf-preview {
+	grid-column: 2;
+	grid-row: 1 / -1;
+	position: sticky;
+	top: 96px;
+}
+.pf-detail {
+	grid-column: 1;
+	grid-row: -2;
+	margin-top: 14px;
+}
+.pf-detail-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+/* Une colonne : l'aperçu et le détail suivent la ligne choisie */
+@media (max-width: 900px) {
+	.pf-projects {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+	.pf-row,
+	.pf-preview,
+	.pf-detail {
+		grid-area: auto;
+	}
+	.pf-preview {
+		position: static;
+		margin-top: 6px;
+	}
+	.pf-detail {
+		margin-bottom: 14px;
+	}
+	/* Le titre est déjà sur la ligne juste au-dessus */
+	.pf-detail-head {
+		display: contents;
+	}
+	.pf-detail-title {
+		display: none;
+	}
+	.pf-badge {
+		align-self: flex-start;
+	}
+}
+
+/* Pastilles : 24 px par pastille au doigt, resserrées si la place manque */
+.pf-dots {
+	--pad: 2.5px;
+	display: flex;
+	min-width: 0;
+	margin: -8px calc(-1 * var(--pad));
+}
+.pf-dot {
+	--dot: 8px;
+	flex: 0 1 auto;
+	width: calc(var(--dot) + 2 * var(--pad));
+	min-width: 0;
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding: 8px 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	transition: width 300ms;
+}
+.pf-dot::before {
+	content: "";
+	flex: none;
+	width: var(--dot);
+	height: 8px;
+	border-radius: 999px;
+	background: var(--surface-2);
+	transition: width 300ms, background 300ms;
+}
+.pf-dot[aria-current="true"] {
+	--dot: 22px;
+}
+.pf-dot[aria-current="true"]::before {
+	background: var(--accent);
+}
+@media (max-width: 900px), (pointer: coarse) {
+	.pf-dots {
+		--pad: 8px;
+	}
+}
+
 .pf-row-links {
 	display: flex;
 	flex-direction: column;
@@ -252,6 +333,10 @@ button:disabled {
 	}
 	.pf-nav-ctrl {
 		order: 2;
+	}
+	/* La barre passe sur deux lignes : la ligne choisie s'arrête juste en dessous */
+	.pf-row {
+		scroll-margin-top: 48px;
 	}
 }
 
