@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Empêche `next dev` d'ajouter des fichiers au projet
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
