@@ -1,5 +1,6 @@
 "use client";
 
+import { paths, titles } from "@/data/metadata";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 export type Lang = "fr" | "en";
@@ -179,14 +180,27 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-	const [lang, setLang] = useState<Lang>("fr");
+export function LanguageProvider({ initialLang, children }: { initialLang: Lang; children: ReactNode }) {
+	const [lang, setLang] = useState<Lang>(initialLang);
 
 	useEffect(() => {
 		document.documentElement.lang = lang;
+		document.title = titles[lang];
 	}, [lang]);
 
-	const toggleLang = () => setLang((prev) => (prev === "fr" ? "en" : "fr"));
+	// Boutons Précédent et Suivant du navigateur : la langue suit l'adresse
+	useEffect(() => {
+		const onPopState = () => setLang(window.location.pathname.startsWith(paths.en) ? "en" : "fr");
+		window.addEventListener("popstate", onPopState);
+		return () => window.removeEventListener("popstate", onPopState);
+	}, []);
+
+	// La langue est dans l'adresse (/ ou /en) : elle est gardée au rechargement et dans un lien partagé
+	const toggleLang = () => {
+		const next: Lang = lang === "fr" ? "en" : "fr";
+		setLang(next);
+		window.history.replaceState(null, "", paths[next] + window.location.search + window.location.hash);
+	};
 
 	return (
 		<LanguageContext.Provider value={{ lang, toggleLang, t: translations }}>

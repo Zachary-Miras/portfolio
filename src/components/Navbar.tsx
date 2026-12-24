@@ -81,7 +81,7 @@ export default function Navbar() {
 					<button
 						type='button'
 						onClick={toggleLang}
-						aria-label={t.nav.lang[lang]}
+						aria-label={`FR · EN — ${t.nav.lang[lang]}`}
 						style={{
 							display: "flex",
 							gap: 6,
