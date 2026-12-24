@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de Zachary Miras
 
-## Getting Started
+Mon site personnel : parcours, stack technique et projets, en français et en anglais, avec un thème sombre et un thème clair.
 
-First, run the development server:
+**[zachary-miras.dev](https://www.zachary-miras.dev)** · [version anglaise](https://www.zachary-miras.dev/en)
+
+## Technologies
+
+- Next.js 16 (App Router), React 19 et TypeScript
+- CSS avec des variables pour les deux thèmes, Tailwind CSS v4 pour la base
+- Formspree pour le formulaire de contact
+- Vercel pour l'hébergement et la mesure d'audience
+
+## Lancer le site en local
+
+Il faut Node.js 20.9 ou plus récent.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site s'ouvre sur [localhost:3000](http://localhost:3000), la version anglaise sur [localhost:3000/en](http://localhost:3000/en).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Avant de mettre en ligne :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+Chaque push sur `main` est déployé par Vercel.
 
-To learn more about Next.js, take a look at the following resources:
+## Où modifier quoi
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Fichier | Contenu |
+| --- | --- |
+| `src/context/LanguageContext.tsx` | Tous les textes, en français et en anglais |
+| `src/data/projects.ts` | Les projets, leurs liens et leurs captures |
+| `src/data/metadata.ts` | Titre, description et aperçu de partage |
+| `src/app/(fr)` et `src/app/en` | Les pages `/` et `/en`, avec leur image de partage |
+| `src/app/globals.css` | Couleurs des deux thèmes et mise en page |
+| `public/demos` | Captures des projets |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Licence
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
