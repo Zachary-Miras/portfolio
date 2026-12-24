@@ -126,6 +126,19 @@ button:disabled {
 	letter-spacing: -0.025em;
 }
 
+/* Texte complet, ou version courte sur mobile */
+.pf-narrow {
+	display: none;
+}
+@media (max-width: 520px) {
+	.pf-wide {
+		display: none;
+	}
+	.pf-narrow {
+		display: inline;
+	}
+}
+
 .pf-facts {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));

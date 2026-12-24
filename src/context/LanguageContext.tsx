@@ -18,6 +18,11 @@ const translations = {
 			fr: "En alternance · disponible en CDI dès septembre 2027",
 			en: "Work-study · available for a full-time role from September 2027",
 		},
+		// Version mobile, pour tenir sur une ligne
+		statusShort: {
+			fr: "En alternance · CDI dès septembre 2027",
+			en: "Work-study · full-time from Sep 2027",
+		},
 		titleStart: { fr: "Je construis des applications ", en: "I build applications " },
 		titleAccent: { fr: "qui tiennent debout", en: "that hold up" },
 		titleEnd: {

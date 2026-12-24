@@ -31,7 +31,8 @@ export default function Hero() {
 							borderRadius: 6,
 							background: "var(--surface)",
 						}}>
-						{t.hero.status[lang]}
+						<span className='pf-wide'>{t.hero.status[lang]}</span>
+						<span className='pf-narrow'>{t.hero.statusShort[lang]}</span>
 					</span>
 				</div>
 				<h1
