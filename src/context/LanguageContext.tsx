@@ -36,6 +36,7 @@ const translations = {
 		},
 		ctaProjects: { fr: "Voir mes projets", en: "View my projects" },
 		ctaContact: { fr: "M’écrire", en: "Write to me" },
+		ctaCv: { fr: "Mon CV", en: "My CV (in French)" },
 	},
 	facts: [
 		{

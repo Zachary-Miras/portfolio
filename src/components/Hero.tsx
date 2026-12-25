@@ -75,6 +75,19 @@ export default function Hero() {
 						}}>
 						{t.hero.ctaContact[lang]}
 					</a>
+					<a
+						href='/CV-Zachary-Miras.pdf'
+						target='_blank'
+						rel='noopener'
+						style={{
+							padding: "14px 24px",
+							borderRadius: 6,
+							border: "1.5px solid var(--ink)",
+							textDecoration: "none",
+							fontWeight: 600,
+						}}>
+						{t.hero.ctaCv[lang]} ↗
+					</a>
 				</div>
 			</header>
 

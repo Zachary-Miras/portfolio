@@ -108,6 +108,9 @@ export default function Contact() {
 						<a href='https://www.linkedin.com/in/zachary-miras/' target='_blank' rel='noopener noreferrer' style={pill}>
 							LinkedIn ↗
 						</a>
+						<a href='/CV-Zachary-Miras.pdf' target='_blank' rel='noopener' style={pill}>
+							{t.hero.ctaCv[lang]} ↗
+						</a>
 					</div>
 				</div>
 

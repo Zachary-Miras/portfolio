@@ -41,6 +41,7 @@ Chaque push sur `main` est déployé par Vercel.
 | `src/app/(fr)` et `src/app/en` | Les pages `/` et `/en`, avec leur image de partage |
 | `src/app/globals.css` | Couleurs des deux thèmes et mise en page |
 | `public/demos` | Captures des projets |
+| `public/CV-Zachary-Miras.pdf` | CV ouvert depuis l'accueil et le contact |
 
 ## Licence
 
